@@ -8,10 +8,12 @@
 // This must match nca/train_nca.py exactly, or the hippo won't grow.
 
 export default class NCA {
-  constructor(weights) {
+  // `size` can be bigger than the grid it was trained on: the rule only looks at
+  // neighbours, so it works on any grid. A bigger one leaves room for more hippos.
+  constructor(weights, size = weights.size) {
     this.C = weights.channels;
     this.H = weights.hidden;
-    this.size = weights.size;
+    this.size = size;
     this.fireRate = weights.fireRate;
     this.aliveThreshold = weights.aliveThreshold;
     this.w1 = Float32Array.from(weights.w1); // H x 3C
@@ -37,6 +39,21 @@ export default class NCA {
     if (x < 0 || y < 0 || x >= this.size || y >= this.size) return;
     const base = (y * this.size + x) * this.C;
     for (let c = 3; c < this.C; c++) this.state[base + c] = 1;
+  }
+
+  // Training only ever saw one hippo in open space. Seeds that grow into another hippo,
+  // or into the edge, merge into a blob that never stops, so only plant in clear space.
+  // Returns why not, or null if (x, y) is clear.
+  seedBlocker(x, y, clearance, edgeMargin) {
+    const { size, C, state, aliveThreshold } = this;
+    if (x < edgeMargin || y < edgeMargin || x >= size - edgeMargin || y >= size - edgeMargin) return 'too close to the edge';
+    const r2 = clearance * clearance;
+    for (let yy = Math.max(0, y - clearance); yy <= Math.min(size - 1, y + clearance); yy++) {
+      for (let xx = Math.max(0, x - clearance); xx <= Math.min(size - 1, x + clearance); xx++) {
+        if ((xx - x) ** 2 + (yy - y) ** 2 <= r2 && state[(yy * size + xx) * C + 3] > aliveThreshold) return 'too close to another hippo';
+      }
+    }
+    return null;
   }
 
   // Wipe a circle of cells, as if cutting a piece out.
