@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grow a hippo</title>
+</head>
+<body>
+<header class="main-header">
+    <h1>Grow a hippo</h1>
+    <nav class="page-nav"><a href="index.html">Simulator</a><a href="grow.html" aria-current="page">Grow</a></nav>
+</header>
+
+<div class="grow">
+    <div class="grow-stage">
+        <canvas id="grow-canvas" title="Drag to cut, or switch the brush to Seed and click to plant"></canvas>
+        <p class="hint">Drag across the hippo to cut a piece out and watch it heal. Every pixel runs the same tiny neural network and only sees its 8 neighbours.</p>
+    </div>
+
+    <div class="grow-side">
+        <div class="stats-card">
+            <h3>Neural cellular automaton</h3>
+            <div class="stat-item"><strong>Step</strong> <span id="grow-steps">0</span></div>
+            <div class="stat-item"><strong>Speed</strong> <span id="grow-fps">-</span></div>
+        </div>
+
+        <div class="controls-card">
+            <div class="button-group">
+                <button id="grow-toggle" class="primary">Pause</button>
+                <button id="grow-reset" class="danger" title="Start again from a single seed cell">Reset</button>
+            </div>
+
+            <div class="control-row">
+                <label>Brush</label>
+                <div class="segmented" role="radiogroup">
+                    <label><input type="radio" name="brush" value="erase" checked> Cut</label>
+                    <label><input type="radio" name="brush" value="seed"> Seed</label>
+                </div>
+            </div>
+
+            <div class="control-row">
+                <label for="grow-radius">Brush size: <span id="grow-radius-value">6</span></label>
+                <input type="range" id="grow-radius" min="2" max="20" value="6">
+            </div>
+
+            <div class="control-row">
+                <label for="grow-speed">Steps per frame: <span id="grow-speed-value">1</span></label>
+                <input type="range" id="grow-speed" min="1" max="8" value="1">
+            </div>
+
+            <div class="control-row">
+                <label>Show</label>
+                <div class="segmented" role="radiogroup">
+                    <label><input type="radio" name="view" value="colour" checked> Colour</label>
+                    <label><input type="radio" name="view" value="hidden"> Hidden signals</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-card grow-about">
+            <h3>What's going on</h3>
+            <p>Each cell holds 16 numbers: its colour, how alive it is, and 12 hidden values it uses to signal to its neighbours. Every step, each cell looks at itself and its neighbours, runs them through the same small network (about 8,000 weights), and nudges its own numbers.</p>
+            <p>The network was trained on a GPU in Colab to grow the Purple Hippo from one seed cell, and to regrow it after damage. Nobody wrote a rule for “hippo” or for healing: both emerge.</p>
+            <p>“Hidden signals” shows three of the hidden channels as colour: the chemistry the cells use to tell where they are in the body.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

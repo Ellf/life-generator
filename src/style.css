@@ -41,6 +41,27 @@ body {
   color: var(--primary-color);
 }
 
+/* Links between the Simulator and Grow pages. */
+.page-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.page-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.page-nav a:hover,
+.page-nav a[aria-current="page"] {
+  color: var(--text-strong-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* --- Main Layout --- */
 .universe {
   display: flex;
