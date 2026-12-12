@@ -5,6 +5,7 @@ module.exports = {
     mode: 'development',
     entry: {
         bundle: path.resolve(__dirname, 'src/index.js'),
+        grow: path.resolve(__dirname, 'src/grow.js'),
     },
     devtool: 'inline-source-map',
     devServer: {
@@ -21,7 +22,14 @@ module.exports = {
         new HtmlWebpackPlugin({
             title: 'Evolution Idea for Game',
             filename: 'index.html',
-            template: 'src/template.html'
+            template: 'src/template.html',
+            chunks: ['bundle'],
+        }),
+        new HtmlWebpackPlugin({
+            title: 'Grow a hippo',
+            filename: 'grow.html',
+            template: 'src/grow.html',
+            chunks: ['grow'],
         }),
     ],
     output: {
