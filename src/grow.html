@@ -14,7 +14,8 @@
 <div class="grow">
     <div class="grow-stage">
         <canvas id="grow-canvas" title="Drag to cut, or switch the brush to Seed and click to plant"></canvas>
-        <p class="hint">Drag across the hippo to cut a piece out and watch it heal. Every pixel runs the same tiny neural network and only sees its 8 neighbours.</p>
+        <div id="grow-message" class="status-message" role="status" hidden></div>
+        <p class="hint">Drag across the hippo to cut a piece out and watch it heal. Switch the brush to Seed and click in empty space to grow another. Every pixel runs the same tiny neural network and only sees its 8 neighbours.</p>
     </div>
 
     <div class="grow-side">
@@ -39,8 +40,8 @@
             </div>
 
             <div class="control-row">
-                <label for="grow-radius">Brush size: <span id="grow-radius-value">6</span></label>
-                <input type="range" id="grow-radius" min="2" max="20" value="6">
+                <label for="grow-radius">Brush size: <span id="grow-radius-value">8</span></label>
+                <input type="range" id="grow-radius" min="2" max="24" value="8">
             </div>
 
             <div class="control-row">
