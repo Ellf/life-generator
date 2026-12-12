@@ -5,7 +5,14 @@ import weights from './nca-hippo.json';
 
 const BG = [0x1a / 255, 0x1a / 255, 0x1a / 255]; // matches --bg-color
 
-const nca = new NCA(weights);
+// Trained on 72x72, run on 144x144 so there's room to plant more hippos.
+const GRID = 144;
+// A grown hippo reaches 19 cells left/right of its seed and 13 up/down. These keep a
+// new one clear of the others and the edges, which it never learned to handle.
+const SEED_CLEARANCE = 25;
+const SEED_EDGE_MARGIN = 24;
+
+const nca = new NCA(weights, GRID);
 nca.reset();
 
 const canvas = document.getElementById('grow-canvas');
@@ -15,7 +22,7 @@ const image = ctx.createImageData(nca.size, nca.size);
 
 let running = true;
 let stepsPerFrame = 1;
-let radius = 6;
+let radius = 8;
 let brush = 'erase';
 let view = 'colour';
 
@@ -72,10 +79,21 @@ function cellAt(event) {
 }
 
 let painting = false;
+const message = document.getElementById('grow-message');
+let messageTimer;
+function say(text) {
+  message.textContent = text;
+  message.hidden = false;
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => { message.hidden = true; }, 3000);
+}
+
 function paint(event) {
   const [x, y] = cellAt(event);
-  if (brush === 'seed') nca.plantSeed(Math.floor(x), Math.floor(y));
-  else nca.erase(x, y, radius);
+  if (brush !== 'seed') { nca.erase(x, y, radius); return; }
+  const blocker = nca.seedBlocker(Math.floor(x), Math.floor(y), SEED_CLEARANCE, SEED_EDGE_MARGIN);
+  if (blocker) say(`Can't plant there: ${blocker}. Hippos that grow into each other merge into a blob.`);
+  else nca.plantSeed(Math.floor(x), Math.floor(y));
 }
 canvas.addEventListener('pointerdown', event => {
   painting = brush === 'erase'; // a seed is one click, not a stroke
