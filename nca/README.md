@@ -16,7 +16,7 @@ Based on [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/
 | --- | --- |
 | `nca/train_nca.py` | Training, in PyTorch. Runs on a Colab GPU. |
 | `nca/hippo-mark.png` | The target: the hippo mark from `teachable-expert-v2/public/images/brand/`. |
-| `src/nca-hippo.json` | The trained weights the page loads (~150 KB). |
+| `src/nca-hippo.json` | The trained weights the page loads (~80 KB). |
 | `src/nca.js` | The same update rule in plain JavaScript. Must match `train_nca.py`. |
 | `src/grow.html`, `src/grow.js`, `src/grow.css` | The page. |
 | `nca/parity.py`, `nca/parity.mjs` | Check the JS gives the same numbers as training. |
